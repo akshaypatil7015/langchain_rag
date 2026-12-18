@@ -1,0 +1,12 @@
+TIME SERIES SCRIPT
+The goal of this project is to forecast short-term sales for an e-commerce business to support inventory planning, supply chain operations, and marketing decisions. Short-term forecasting is especially important in e-commerce because customer behavior and seasonality tend to remain relatively stable over weeks rather than years.
+We worked with 4+ years of daily sales data, which allowed us to capture weekly patterns, seasonal effects, and long-term trends. The data came from the company’s data warehouse and was already aggregated at a daily level.
+My first step was data preparation. I checked for missing dates and sales values and found a small percentage of gaps caused by tracking or ingestion issues. Since this was continuous time-series data, I used interpolation to fill missing values so that trends and seasonal patterns were preserved.
+During exploratory analysis, we identified strong weekend sales spikes, clear festive-season uplift, and a gradual growth trend over time. These insights confirmed that seasonality and trend were key drivers of sales.
+For modeling, I evaluated both machine-learning and classical time-series approaches.
+For the machine-learning approach, I converted the time series into a supervised learning problem by creating calendar-based features such as day of week, month, and year, along with lag features like previous-week and previous-month sales. I trained Random Forest and XGBoost models using a time-based train-test split. We evaluated the models using RMSE, R², and MAPE, since MAPE is particularly useful for business teams as it expresses error in percentage terms. Among the ML models, XGBoost performed best, delivering lower RMSE and MAPE while maintaining a strong R² score.
+In parallel, I also built a SARIMA model. Before modeling, I tested for stationarity using the Augmented Dickey-Fuller test, confirmed the data was non-stationary, and applied differencing to stabilize it. Model parameters were selected using ACF, PACF, and AIC analysis.
+SARIMA performed well and gave us clear interpretability of seasonal patterns, but its MAPE was slightly higher than XGBoost for short-term forecasts.
+Based on overall performance, particularly lower MAPE and more stable short-term accuracy, we selected XGBoost as the final forecasting model, while using SARIMA primarily for validation and business explanation.
+The final forecasts aligned well with known sales behavior, such as weekend spikes and seasonal demand, enabling better planning and decision-making
+

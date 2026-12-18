@@ -1,0 +1,15 @@
+What are Document Loaders?
+In LangChain, Document Loaders are components used to load data from different sources, such as PDF files, Word documents, text files, websites, CSV files, and databases, into a standard format called Documents.
+
+In simple words:
+
+Document Loaders help us extract information from different types of files so that we can use that information in LLM applications, especially in RAG (Retrieval-Augmented Generation).
+
+For example, suppose you are building a chatbot that answers questions from company documents.
+
+You have:
+- Company policy PDF
+- Employee handbook DOCX
+- Product information CSV
+- Company website
+Instead of manually reading these files, LangChain document loaders extract their content.
